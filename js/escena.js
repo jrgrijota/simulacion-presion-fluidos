@@ -301,8 +301,8 @@ function estadoPanel() { return S.modo === 'agua' ? estadoAgua() : S.modo === 'p
 function estadoAgua() {
     const L = LIQUIDOS[S.liq], h = S.hV, hT = f1(h, 1), pl = pLiquido(L.rho, h), p = presionEn(h), atm = enAtm(p), de = i18n.t(L.de);
     const tag2 = i18n.t(L.nombre) + ' · ' + hT + ' m';
-    const eq = S.total ? ['p = ' + i18n.t('p del aire') + ' + ρ · g · h', `p = 101,3 kPa + ${f1(enKPa(pl), 1)} kPa = ${f1(enKPa(p), 1)} kPa`]
-        : [i18n.t('p del líquido') + ' = ρ · g · h', L.oculto ? `p = ρ · 9,8 · ${hT} = ${f1(enKPa(pl), 1)} kPa` : `p = ${L.rho} · 9,8 · ${hT} = ${f1(enKPa(pl), 1)} kPa`];
+    const eq = S.total ? ['p = ' + i18n.t('p del aire') + ' + ρ · g · h', `p = ${f1(101.3, 1)} kPa + ${f1(enKPa(pl), 1)} kPa = ${f1(enKPa(p), 1)} kPa`]
+        : [i18n.t('p del líquido') + ' = ρ · g · h', L.oculto ? `p = ρ · ${f1(9.8, 1)} · ${hT} = ${f1(enKPa(pl), 1)} kPa` : `p = ${L.rho} · ${f1(9.8, 1)} · ${hT} = ${f1(enKPa(pl), 1)} kPa`];
     if (L.oculto && S.total) eq[0] = i18n.t('ρ = ? Dedúcela: mira cuánto suma cada metro');
     if (h < 0.05) return { k: 'sup' + S.total, tag: i18n.t('EN LA SUPERFICIE'), col: '#9ec9ff', tag2,
         msg: S.total ? i18n.t('Aquí todavía no hay líquido encima, pero sí aire: toda la atmósfera empuja con 1 atm, que son 101,3 kPa. Baja la sonda y mira cómo crece la presión.') : i18n.t('En la superficie no hay líquido encima: la presión del líquido es cero. Baja la sonda y mira cómo crece.'), eq };
@@ -336,7 +336,7 @@ function estadoPrensa() {
 function estadoAire() {
     const B = TB(), lugar = lugarEn(S.alt), donde = lugar ? (lugar.id === 'mar' ? i18n.t('nivel del mar') : i18n.t(lugar.nombre)) : miles(S.alt) + ' m', tag2 = i18n.t(B.nombre) + ' · ' + donde;
     const de = i18n.t(B.de), el = i18n.t({ mercurio: 'El mercurio', agua: 'El agua', aceite: 'El aceite' }[S.tubo]), col = txtColumna(S.col), mm = Math.round(mmAhora());
-    const hm = f1(S.col / 1000, 3), eq = [`p = ρ · g · h = ${miles(Math.round(B.rho / 10) * 10)} · 9,8 · ${hm}`, `p = ${miles(Math.round(mmAhora() * DATOS.mmHg / 100) * 100)} Pa = ${f1(mmAhora() / 760, 2)} atm = ${mm} mmHg`];
+    const hm = f1(S.col / 1000, 3), eq = [`p = ρ · g · h = ${miles(Math.round(B.rho / 10) * 10)} · ${f1(9.8, 1)} · ${hm}`, `p = ${miles(Math.round(mmAhora() * DATOS.mmHg / 100) * 100)} Pa = ${f1(mmAhora() / 760, 2)} atm = ${mm} mmHg`];
     if (S.fase === 'lleno') return { k: 'lleno' + S.tubo, tag: i18n.t('TUBO LLENO'), col: THEME.tagNeutro, tag2,
         msg: B.metros ? i18n.t('Un tubo de 12 m, cerrado por un extremo y lleno hasta el borde. Hace falta una nave muy alta para probarlo. ¿Hasta dónde bajará el líquido?')
             : i18n.t('Un tubo de vidrio de 90 cm, cerrado por un extremo y lleno de mercurio hasta el borde. Se tapa, se le da la vuelta y se mete la boca en la cubeta. ¿Se vaciará?'),
@@ -492,9 +492,9 @@ function datosGrafica() {
             series: [{ pts: [[0, fn(0)], [40, fn(40)]], c: THEME.gMedia, lab, disc: true, w: 2.4, sinPunto: true }, { pts: [[0, fn(0)], [S.hV, fn(S.hV)]], c: THEME.gSonda, lab: i18n.t('la sonda'), etq: txtAtm(presionEn(S.hV)) }] };
     }
     if (S.modo === 'prensa') {
-        const P = prensa(), W = P.F1 * PRENSA.carrera / 100, d2m = P.d2cm / 100, dT = f1(P.d2cm, P.d2cm % 1 ? 2 : 0), mT = String(+d2m.toFixed(4)).replace('.', ',');
+        const P = prensa(), W = P.F1 * PRENSA.carrera / 100, d2m = P.d2cm / 100, dT = f1(P.d2cm, P.d2cm % 1 ? 2 : 0), mT = String(+d2m.toFixed(4)).replace('.', i18n.lang === 'en' ? '.' : ',');
         return { tipo: 'recorrido', tit: i18n.t('Lo que ganas en fuerza lo pierdes en recorrido'), d2: dT, frac: 1 / P.razon,
-            l1: S.kg ? `F₁ · d₁ = ${miles(P.F1)} N · 0,25 m = ${miles(W)} J` : i18n.t('Sin pesas no hay fuerza ni trabajo'),
+            l1: S.kg ? `F₁ · d₁ = ${miles(P.F1)} N · ${f1(0.25, 2)} m = ${miles(W)} J` : i18n.t('Sin pesas no hay fuerza ni trabajo'),
             l2: S.kg ? `F₂ · d₂ = ${miles(P.F2)} N · ${mT} m = ${miles(W)} J` : `F₂ · d₂ = 0 J`,
             nota: i18n.t('Mismo trabajo: la prensa no regala energía.') };
     }

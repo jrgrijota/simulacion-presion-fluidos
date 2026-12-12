@@ -492,7 +492,7 @@ function oceanoAire(altM, valor, m) {
         const y = yK(l.m / 1000), aqui = Math.abs(l.m - altM) < 0.5;
         forma(`M${X0} ${y}h-10`, { s: CO.claro, sw: 2 });
         const wv = T_(X0 - 16, y + 5 * KT, valor(l.mm), { fs: 15 * KT, w: 700, a: 'end', c: aqui ? CO.cam : CO.claro, sys: true });
-        if (!m) T(X0 - 26 - wv, y + 5, l.nombre, { fs: 15, w: 600, a: 'end', c: aqui ? '#fff' : CO.claro, sys: true });
+        if (!m) T(X0 - 26 - wv, y + 5, i18n.t(l.nombre), { fs: 15, w: 600, a: 'end', c: aqui ? '#fff' : CO.claro, sys: true });
     });
     const ya = yK(altM / 1000);
     forma(`M${X0 + XW + 16} ${ya - 9}l-14 9 14 9z`, { f: CO.cyan, s: INK, sw: 2.5, lj: 'round' });
