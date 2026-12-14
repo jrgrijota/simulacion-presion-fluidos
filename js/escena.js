@@ -718,6 +718,8 @@ function iniciarEventos() {
         const parar = () => { clearInterval(rep); clearTimeout(espera); rep = espera = null; };
         b.addEventListener('pointerdown', (e) => { if (e.button) return; bombear(); parar(); espera = setTimeout(() => { rep = setInterval(bombear, 260); }, 450); });
         ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(ev => b.addEventListener(ev, parar));
+        b.addEventListener('contextmenu', (e) => e.preventDefault());                     // pulsación larga en el móvil: sin menú contextual
+        b.style.touchAction = 'manipulation'; b.style.webkitUserSelect = 'none'; b.style.userSelect = 'none';
         b.addEventListener('click', (e) => { if (e.detail === 0) bombear(); });           // teclado (Intro o Espacio)
     }
     // El aire pesa
