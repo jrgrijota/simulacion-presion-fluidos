@@ -285,5 +285,7 @@ window.I18N_EN = {
   "idea-2": "<strong>“The more water there is, the more pressure.”</strong> It is not the amount that counts, but the depth: in the narrow shaft and in the wide part, the same.",
   "idea-3": "<strong>“The press multiplies energy.”</strong> It multiplies force, but at the cost of distance: the work is the same.",
   "idea-4": "<strong>“A vacuum sucks.”</strong> A vacuum does not pull on anything: it is the air that pushes.",
-  "ayuda-fuente": "<strong>Data:</strong> g = 9.8 m/s²; 1 atm = 101,325 Pa = 760 mmHg; densities at 20 °C (water 1000, seawater 1025, oil 920, glycerine 1260, mercury 13,600 kg/m³). “Standard atmosphere”: the International Standard Atmosphere; Madrid and Teide are taken from it. At the top of Everest 253 mmHg was measured (1981 medical expedition): a little more than the standard atmosphere gives, because the air there is warmer than the reference. Torricelli did the experiment in 1643."
+  "ayuda-fuente": "<strong>Data:</strong> g = 9.8 m/s²; 1 atm = 101,325 Pa = 760 mmHg; densities at 20 °C (water 1000, seawater 1025, oil 920, glycerine 1260, mercury 13,600 kg/m³). “Standard atmosphere”: the International Standard Atmosphere; Madrid and Teide are taken from it. At the top of Everest 253 mmHg was measured (1981 medical expedition): a little more than the standard atmosphere gives, because the air there is warmer than the reference. Torricelli did the experiment in 1643.",
+  "Qué se ve": "What you see",
+  "Ocultar": "Hide"
 };
