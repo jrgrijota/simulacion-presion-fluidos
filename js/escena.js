@@ -395,13 +395,18 @@ function dibujarPiensa() {
     }[S.modo];
     tarjetaE(Q.x, Q.y, Q.w, Q.h, 20, THEME.piensaBg);
     T(Q.x + 22, Q.y + 29, i18n.t('Piensa y comprueba'), { fs: 17, w: 700, c: THEME.piensaTit });
+    // letra a 15 px reales: si no caben, se aprieta el interlineado y, en último caso, se enseñan solo las preguntas que caben enteras
+    let bloques = qs.map(q => partir(i18n.t(q), Q.w - 62, { fs: 15.5, sys: true }));
+    const cabeN = (bs, p) => Q.y + 54 + (bs.reduce((a, b) => a + b.length, 0) - 1) * p + 2 * (bs.length - 1) <= Q.y + Q.h - 8;
+    while (bloques.length > 1 && !cabeN(bloques, 17)) bloques = bloques.slice(0, -1);
+    const nl = bloques.reduce((a, b) => a + b.length, 0);
+    const paso = Math.max(17, Math.min(21, (Q.h - 62 - 2 * (bloques.length - 1)) / Math.max(1, nl - 1)));
     let yy = Q.y + 54;
-    qs.forEach((q, i) => {
+    bloques.forEach((ls, i) => {
         numeroPiensa(Q.x + 32, yy - 5, i + 1);
-        partir(i18n.t(q), Q.w - 72, { fs: 15.5, sys: true }).forEach((l, j) => { T(Q.x + 50, yy, l, { fs: 15.5, w: 500, c: THEME.text, sys: true }); yy += 21; });
+        ls.forEach(l => { T(Q.x + 50, yy, l, { fs: 15.5, w: 500, c: THEME.text, sys: true }); yy += paso; });
         yy += 2;
-    });
-}
+    });}
 
 // ═════════ GRÁFICA Y RECUADRO (en papel, ampliables) ═════════
 const CAPAS_GRAF = new Map();
@@ -471,15 +476,22 @@ function recorrido(x, y, w, h, o) {
     const s = Math.min(w / 434, h / 246);
     grupo({ x: x + (w - 434 * s) / 2, y: y + (h - 246 * s) / 2, s }, () => {
         const ink = THEME.paperInk, bx = 18, L = 434 - 36;
-        T(16, 25, i18n.t('Lo que ganas en fuerza lo pierdes en recorrido'), { fs: 15, w: 700, c: ink });
+        // título: si con la letra a 15 px reales llega al botón de ampliar, en dos líneas y las filas bajan
+        const tit = i18n.t('Lo que ganas en fuerza lo pierdes en recorrido'), oTit = { fs: 15, w: 700, c: ink };
+        let dy = 0;
+        if (anchoT(tit, oTit) * s > (434 - 16 - 46) * s) {
+            const pal = tit.split(' '); let a = '';
+            while (pal.length && anchoT(a, oTit) < anchoT(tit, oTit) / 2) a += pal.shift() + ' ';
+            T(16, 25, a.trim(), oTit); T(16, 43, pal.join(' '), oTit); dy = 12;
+        } else T(16, 25, tit, oTit);
         const fila = (yy, t, frac, num, cu) => {
             T(bx, yy, t, { fs: 15.5, w: 600, c: ink, sys: true });
             forma(R(bx, yy + 9, L, 16, 5), { f: THEME.barraBg });
             forma(R(bx, yy + 9, Math.max(6, L * frac), 16, 5), { f: cu, s: ink, sw: 1.6 });
             T(bx, yy + 47, num, { fs: 16, w: 700, c: ink });
         };
-        fila(58, i18n.t('Émbolo pequeño: baja {d} cm', { d: PRENSA.carrera }), 1, o.l1, THEME.barra1);
-        fila(128, i18n.t('Émbolo grande: sube {d} cm', { d: o.d2 }), o.frac, o.l2, THEME.barra2);
+        fila(58 + dy, i18n.t('Émbolo pequeño: baja {d} cm', { d: PRENSA.carrera }), 1, o.l1, THEME.barra1);
+        fila(128 + dy, i18n.t('Émbolo grande: sube {d} cm', { d: o.d2 }), o.frac, o.l2, THEME.barra2);
         forma(`M${bx} ${246 - 40}H${434 - 18}`, { s: THEME.ejePapel, sw: 1.4 });
         T(bx, 246 - 16, o.nota, { fs: 15.5, w: 700, c: THEME.nota, sys: true });
     });
@@ -606,7 +618,7 @@ function mouseReleased() { S.arrastra = false; }
 function cursorSonda() {
     const cv = document.querySelector('#canvas-container canvas'); if (!cv) return;
     let c = '';
-    if (S.modo === 'agua' && !S.zoom) { const [x, y] = puntoMundo(); if (sobrePiscina(x, y)) c = S.arrastra ? 'grabbing' : Math.hypot(x - XM(S.xV), y - YH(S.hV)) < 30 ? 'grab' : 'crosshair'; }
+    if (S.modo === 'agua' && !S.zoom) { const [x, y] = puntoMundo(); if (sobrePiscina(x, y)) c = S.arrastra ? 'pointer' : Math.hypot(x - XM(S.xV), y - YH(S.hV)) < 30 ? 'pointer' : 'crosshair'; }
     if (cv.style.cursor !== c) cv.style.cursor = c;
 }
 
@@ -851,3 +863,13 @@ function colocarSello() {
         ['left', 'top', 'right', 'bottom', 'transform'].forEach(k => { a.style[k] = ''; });
     }
 }
+
+// ── Móvil girado (escena-comun v1.6) ─────────────────────────────
+// Lo principal, entero y grande; lo demás, en pestañas (rectángulos en unidades del lienzo de escritorio)
+window.LETRA_APAISADO = true;
+const MANDOS_LADO = ['mandos-agua', 'mandos-prensa', 'mandos-aire'];   // en el móvil girado, los mandos de debajo de la escena van a la columna izquierda
+window.VISTAS_APAISADO = [
+    { nombre: 'Experimento', x: 0, y: 0, w: 884, h: 540, mandos: MANDOS_LADO },
+    { nombre: 'Explicación', x: 888, y: 0, w: 442, h: 268, mandos: MANDOS_LADO },
+    { nombre: 'Gráfica', x: 888, y: 268, w: 442, h: 412, mandos: MANDOS_LADO },
+];

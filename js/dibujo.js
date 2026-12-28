@@ -213,7 +213,9 @@ function escalaPiscina(m, enGruta_) {
     forma(`M324 ${YH(10)}h-10`, { s: CO.claro, sw: 2 }); T(308, YH(10) + 5 * KT, '10 m', Object.assign({ a: 'end' }, o));
     T(8, YH(0) + 22 * KT, '0 m', o);
     if (!m) {
-        T(726, Y0 - 6, i18n.t('una persona, 1,8 m'), { fs: 15, c: CO.mut, sys: true });
+        // con la letra a 15 px reales el rótulo no cabía a la derecha (borde de la vista hacia x = 778): si se sale, va encima de la persona
+        { const op = { fs: 15, c: CO.mut, sys: true }, tx = i18n.t('una persona, 1,8 m');
+          if (726 + anchoT(tx, op) > 774) T(774, Y0 - 58, tx, Object.assign({ a: 'end' }, op)); else T(726, Y0 - 6, tx, op); }
         if (!enGruta_) T(647, YH(21.8) + 24, i18n.t('gruta'), { fs: 15, w: 600, c: CO.claro, sys: true, a: 'middle' });
     }
 }

@@ -286,5 +286,10 @@ window.I18N_EU = {
   "idea-3": "<strong>«Prentsak energia biderkatzen du».</strong> Indarra biderkatzen du, baina ibilbidearen truke: lana bera da.",
   "idea-4": "<strong>«Hutsak zurgatu egiten du».</strong> Hutsak ez dio ezeri tiratzen: airea da bultzatzen duena.",
   "ayuda-fuente": "<strong>Datuak:</strong> g = 9,8 m/s²; 1 atm = 101 325 Pa = 760 mmHg; dentsitateak 20 °C-tan (ura 1000, itsasoko ura 1025, olioa 920, glizerina 1260, merkurioa 13 600 kg/m³). «Batez besteko atmosfera»: nazioarteko atmosfera estandarra; Madril eta Teide hortik ateratzen dira. Everesteko gailurrean 253 mmHg neurtu ziren (1981eko espedizio medikoa): batez besteko atmosferak ematen duena baino pixka bat gehiago, han airea erreferentziakoa baino beroagoa delako. Torricellik 1643an egin zuen esperimentua.",
-  "Madrid": "Madril"
+  "Madrid": "Madril",
+  "Qué se ve": "Zer ikusten da",
+  "Experimento": "Esperimentua",
+  "Explicación": "Azalpena",
+  "Gráfica": "Grafikoa",
+  "Ocultar": "Ezkutatu"
 };
