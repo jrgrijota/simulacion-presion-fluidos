@@ -289,5 +289,8 @@ window.I18N_PT = {
   "ayuda-fuente": "<strong>Dados:</strong> g = 9,8 m/s²; 1 atm = 101 325 Pa = 760 mmHg; densidades a 20 °C (água 1000, água do mar 1025, óleo 920, glicerina 1260, mercúrio 13 600 kg/m³). «Atmosfera média»: a Atmosfera Padrão Internacional; Madri e o Teide saem dela. No topo do Everest foram medidos 253 mmHg (expedição médica de 1981): um pouco mais do que dá a atmosfera padrão, porque ali o ar é mais quente que o de referência. Torricelli fez o experimento em 1643.",
   "Madrid": "Madri",
   "Qué se ve": "O que se vê",
+  "Experimento": "Experimento",
+  "Explicación": "Explicação",
+  "Gráfica": "Gráfico",
   "Ocultar": "Ocultar"
 };

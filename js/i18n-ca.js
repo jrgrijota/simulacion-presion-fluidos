@@ -287,5 +287,8 @@ window.I18N_CA = {
   "idea-4": "<strong>«El buit xucla».</strong> El buit no estira res: és l'aire el que empeny.",
   "ayuda-fuente": "<strong>Dades:</strong> g = 9,8 m/s²; 1 atm = 101 325 Pa = 760 mmHg; densitats a 20 °C (aigua 1000, aigua de mar 1025, oli 920, glicerina 1260, mercuri 13 600 kg/m³). «Atmosfera mitjana»: atmosfera estàndard internacional; Madrid i el Teide en surten. Al cim de l'Everest es van mesurar 253 mmHg (expedició mèdica de 1981): una mica més del que dona l'atmosfera mitjana, perquè allà l'aire és més càlid que el de referència. Torricelli va fer l'experiment el 1643.",
   "Qué se ve": "Què es veu",
+  "Experimento": "Experiment",
+  "Explicación": "Explicació",
+  "Gráfica": "Gràfica",
   "Ocultar": "Amaga"
 };

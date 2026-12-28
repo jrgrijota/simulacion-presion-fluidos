@@ -287,5 +287,8 @@ window.I18N_GL = {
   "idea-4": "<strong>«O baleiro chucha».</strong> O baleiro non tira de nada: é o aire o que empuxa.",
   "ayuda-fuente": "<strong>Datos:</strong> g = 9,8 m/s²; 1 atm = 101 325 Pa = 760 mmHg; densidades a 20 °C (auga 1000, auga de mar 1025, aceite 920, glicerina 1260, mercurio 13 600 kg/m³). «Atmosfera media»: atmosfera estándar internacional; Madrid e o Teide saen dela. No cume do Everest medíronse 253 mmHg (expedición médica de 1981): algo máis do que dá a atmosfera media, porque alí o aire é máis cálido ca o de referencia. Torricelli fixo o experimento en 1643.",
   "Qué se ve": "Que se ve",
+  "Experimento": "Experimento",
+  "Explicación": "Explicación",
+  "Gráfica": "Gráfica",
   "Ocultar": "Agochar"
 };
