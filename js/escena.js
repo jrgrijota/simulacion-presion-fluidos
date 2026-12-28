@@ -606,7 +606,7 @@ function mouseReleased() { S.arrastra = false; }
 function cursorSonda() {
     const cv = document.querySelector('#canvas-container canvas'); if (!cv) return;
     let c = '';
-    if (S.modo === 'agua' && !S.zoom) { const [x, y] = puntoMundo(); if (sobrePiscina(x, y)) c = S.arrastra ? 'grabbing' : Math.hypot(x - XM(S.xV), y - YH(S.hV)) < 30 ? 'grab' : 'crosshair'; }
+    if (S.modo === 'agua' && !S.zoom) { const [x, y] = puntoMundo(); if (sobrePiscina(x, y)) c = S.arrastra ? 'pointer' : Math.hypot(x - XM(S.xV), y - YH(S.hV)) < 30 ? 'pointer' : 'crosshair'; }
     if (cv.style.cursor !== c) cv.style.cursor = c;
 }
 
